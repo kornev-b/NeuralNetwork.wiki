@@ -65,6 +65,7 @@ Can we use this on our error function E?
 We would like a learning rule that tells us how to update weights, like this:  
 
 ![Learning rule](https://github.com/kornev-b/NeuralNetwork/blob/master/img/learning_rule_weigths_update_formula.png) 
+
 But what should ∆w{ij} be?
 
 ### Gradient and Derivatives: The idea
@@ -93,7 +94,9 @@ We need to use partial derivatives.
 A partial derivative of a function of several variables is its derivative with respect to one of those variables, with the others held constant.  
 In our learning rule case, if we can work out the partial derivatives, we can use this rule to update the weights:  
 ![Learning rule of weights update](https://github.com/kornev-b/NeuralNetwork/blob/master/img/learning_rule_weigths_update_formula.png) 
-where ![Delta definition](https://github.com/kornev-b/NeuralNetwork/blob/master/img/delta_formula.png) 
+
+where  
+![Delta definition](https://github.com/kornev-b/NeuralNetwork/blob/master/img/delta_formula.png) 
 
 ∆w{ij} tells us in which direction and how much we should change each weight to roll down the slope (descend the gradient) of the error function E.  
 So, how do we calculate ∂E / ∂w{ij}? 
