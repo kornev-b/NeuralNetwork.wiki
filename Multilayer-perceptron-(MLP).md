@@ -101,4 +101,49 @@ where
 ∆w{ij} tells us in which direction and how much we should change each weight to roll down the slope (descend the gradient) of the error function E.  
 So, how do we calculate ∂E / ∂w{ij}? 
 
-### Using Gradient Descent to Minimize the Error
+### Using Gradient Descent to Minimize the Error  
+Recall the mean squared error function E, which we want to minimize:  
+![Mean squared function](https://github.com/kornev-b/NeuralNetwork/blob/master/img/msf_formula.png)  
+If we use a sigmoid activation function f , then the output of neuron i for pattern p is  
+![Output of neuron with sigmoid activation function](https://github.com/kornev-b/NeuralNetwork/blob/master/img/neuron_output_sigmoid_function_formula.png)  
+where a is a pre-defined constant.
+And u{i} is the result of the input function in neuron i:  
+![Weighted sum of inputs](https://github.com/kornev-b/NeuralNetwork/blob/master/img/weighted_sum.png)  
+For the p-th pattern and the i-th neuron, we use gradient descent on the error function:  
+![Gradient of error function](https://github.com/kornev-b/NeuralNetwork/blob/master/img/delta_after_gradient_descent_on_error_function_formula.png)  
+where f'(u{i}) = df /du{i} is the derivative of f with respect to ui.  
+If f is the sigmoid function,  
+![Derivative of sigmoid function](https://github.com/kornev-b/NeuralNetwork/blob/master/img/sigmoid_derivative_formula.png)  
+
+![Neurons interaction](https://github.com/kornev-b/NeuralNetwork/blob/master/img/neurons_interaction.png)  
+So, we can update weights after processing each pattern, using this rule:  
+![Delta update rule for each input pattern](https://github.com/kornev-b/NeuralNetwork/blob/master/img/delta_update_rule_for_each_pattern.png)  
+This is known as the generalized delta rule.  
+Note that we need to use the derivative of the activation function f.  
+So, f must be differentiable!  
+The threshold activation function is not continuous, thus not differentiable!  
+The sigmoid activation function has a derivative which is “easy” to calculate.  
+
+### Updating Output vs Hidden Neurons  
+![Interaction of neurons in several layers](https://github.com/kornev-b/NeuralNetwork/blob/master/img/three_layers_neurons_interaction.png)  
+![Output neurons update rule](https://github.com/kornev-b/NeuralNetwork/blob/master/img/output_neurons_update_rule.png)  
+This δp{i} is only good for the output neurons, since it relies on target outputs.  
+But we don’t have target output for the hidden nodes! What can we use instead?  
+![Hidden neurons update rule](https://github.com/kornev-b/NeuralNetwork/blob/master/img/delta_hidden_neurons.png)  
+This rule propagates error back from output nodes to hidden nodes.  
+If effect, it blames hidden nodes according to how much influence they had.  
+So, now we have rules for updating both output and hidden neurons!  
+
+## Backpropagation  
+Backpropagation updates an MLP’s weights based on gradient descent of the error function.  
+
+### Online/Stochastic Backpropagation  
+`1: Initialize all weights to small random values.  `
+`2: repeat  `
+`3:    for each training example do  `
+`4:       Forward propagate the input features of the example to determine the MLP’s outputs.  `
+`5:       Back propagate the error to generate ∆wij for all weights wij.  `
+`6:       Update the weights using ∆wij.  `
+`7:    end for  `
+`8: until stopping criteria reached.`  
+
