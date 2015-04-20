@@ -138,12 +138,12 @@ So, now we have rules for updating both output and hidden neurons!
 Backpropagation updates an MLP’s weights based on gradient descent of the error function.  
 
 ### Online/Stochastic Backpropagation  
-`1: Initialize all weights to small random values.  `
-`2: repeat  `
-`3:    for each training example do  `
-`4:       Forward propagate the input features of the example to determine the MLP’s outputs.  `
-`5:       Back propagate the error to generate ∆wij for all weights wij.  `
-`6:       Update the weights using ∆wij.  `
-`7:    end for  `
-`8: until stopping criteria reached.`  
+1: Initialize all weights to small random values.  
+2: repeat  
+3:    <span>for each training example do  
+4:       Forward propagate the input features of the example to determine the MLP’s outputs.  
+5:       Back propagate the error to generate ∆w{ij} for all weights w{ij}.  
+6:       Update the weights using ∆w{ij}.  
+7:    end for  
+8: until stopping criteria reached.
 
