@@ -19,10 +19,10 @@ The multilayer perceptron consists of three or more layers (an input and an outp
 ## Supervised learning  
 
 ### General idea
-1 Send the MLP an input pattern, x, from the training set.
-2 Get the output from the MLP, y.
-3 Compare y with the “right answer”, or target t, to get the error quantity.
-4 Use the error quantity to modify the weights, so next time y will be closer to t.
+1 Send the MLP an input pattern, x, from the training set.  
+2 Get the output from the MLP, y.  
+3 Compare y with the “right answer”, or target t, to get the error quantity.  
+4 Use the error quantity to modify the weights, so next time y will be closer to t.  
 5 Repeat with another x from the training set.
 
 ### Learning and Error Minimization
@@ -54,24 +54,21 @@ w'{ij} = w{ij} + ∆w{ij}
 But what should ∆w{ij} be?
 
 ### Gradient and Derivatives: The idea
-The derivative is a measure of the rate of change of a function, as its input changes.
-Consider a function y = f(x).
-The derivative dy/dx indicates how much y changes in response to changes in x.
-If x and y are real numbers, and if the graph of y is plotted against x, the derivative
-measures the slope or gradient of the line at each point, i.e., it describes the
-steepness or incline.
-
 ![Derivative](https://github.com/kornev-b/NeuralNetwork/blob/master/img/derivative.png)
+The derivative is a measure of the rate of change of a function, as its input changes.  
+Consider a function y = f(x).  
+The derivative dy/dx indicates how much y changes in response to changes in x.  
+If x and y are real numbers, and if the graph of y is plotted against x, the derivative measures the slope or gradient of the line at each point, i.e., it describes the steepness or incline.
 
 ![Gradient descent. Direction to go.](https://github.com/kornev-b/NeuralNetwork/blob/master/img/gradient%20descent.png)
 
 dy/dx > 0 implies that y increases as x increases.  
-**If we want to find the minimum y, we should reduce x.**
+**If we want to find the minimum y, we should reduce x.**  
 dy/dx < 0 implies that y decreases as x increases.  
-**If we want to find the minimum y, we should increase x.**
+**If we want to find the minimum y, we should increase x.**  
 dy/dx = 0 implies that we are at a minimum or maximum or a plateau.  
 
-To get closer to the minimum:
+To get closer to the minimum:  
 x{new} = x{old} − η * dy/dx  
 where η indicates how much we would like to reduce or increase x and dy/dx tells us the correct direction to go.
 
