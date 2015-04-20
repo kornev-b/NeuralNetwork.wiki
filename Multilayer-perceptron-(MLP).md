@@ -3,20 +3,32 @@ A multilayer perceptron (MLP) is a feedforward artificial neural network model t
 ### Simple model of MLP
 ![A simplified model of MLP](http://www.intechopen.com/source/html/39071/media/f2.jpg)
 
+### Application of MLPs
+MLPs have been applied to a very wide range of problems...  
+
+![Application of MLPs](https://github.com/kornev-b/NeuralNetwork/blob/master/img/mlp_applications.png)  
+
+Examples:   
+Patients’ lengths of stay.  
+Stock price forecasting.  
+Image recognition.  
+Car driving control.  
+...  
+
 ## Theory
 ### Activation function
 If a multilayer perceptron has a linear activation function in all neurons, that is, a linear function that maps the weighted inputs to the output of each neuron, then it is easily proved with linear algebra that any number of layers can be reduced to the standard two-layer input-output model (see perceptron). What makes a multilayer perceptron different is that some neurons use a nonlinear activation function which was developed to model the frequency of action potentials, or firing, of biological neurons in the brain. This function is modeled in several ways.
 
 The two main activation functions used in current applications are both sigmoids, and are described by  
 
-y(v{i}) = tanh(v{i}) and y(v{i}) = (1+e^{v(i)})^{-1},  
+![Two mainly used activation functions](https://github.com/kornev-b/NeuralNetwork/blob/master/img/activation_functions_formula.png) 
 
 in which the former function is a hyperbolic tangent which ranges from -1 to 1, and the latter, the logistic function, is similar in shape but ranges from 0 to 1. Here y{i} is the output of the i-th node (neuron) and v{i} is the weighted sum of the input synapses. Alternative activation functions have been proposed, including the rectifier and softplus functions. More specialized activation functions include radial basis functions which are used in another class of supervised neural network models.
 
-## Layers
+### Layers
 The multilayer perceptron consists of three or more layers (an input and an output layer with one or more hidden layers) of nonlinearly-activating nodes and is thus considered a deep neural network. Each node in one layer connects with a certain weight w{ij} to every node in the following layer. Some people do not include the input layer when counting the number of layers and there is disagreement about whether w{ij} should be interpreted as the weight from i to j or the other way around.
 
-## Supervised learning  
+## Learning  
 
 ### General idea
 1 Send the MLP an input pattern, x, from the training set.  
@@ -28,14 +40,15 @@ The multilayer perceptron consists of three or more layers (an input and an outp
 ### Learning and Error Minimization
 Try to minimise the difference between the actual and desired outputs:  
 
-w'{i} = w{i} + α(t − y) * x{i}  
+![Difference between desired and actual output](https://github.com/kornev-b/NeuralNetwork/blob/master/img/diff_between_desired_and_actual_output_formula.png)  
 
 We define an error function to represent such a difference over a set of inputs.
 
 Typical error function: mean squared error (MSE)
 
 For example, the mean squared error can be defined as:  
-E(W) = 1/2N * sum(t{p} - o{p})^2  
+![Mean squared function](https://github.com/kornev-b/NeuralNetwork/blob/master/img/msf_formula.png)  
+
 where  
 N is the number of patterns,  
 t{p} is the target output for the pattern p,  
@@ -50,7 +63,8 @@ One technique that can be used for minimizing functions i gradient descent.
 Can we use this on our error function E?
 
 We would like a learning rule that tells us how to update weights, like this:  
-w'{ij} = w{ij} + ∆w{ij}  
+
+![Learning rule](https://github.com/kornev-b/NeuralNetwork/blob/master/img/learning_rule_weigths_update_formula.png) 
 But what should ∆w{ij} be?
 
 ### Gradient and Derivatives: The idea
@@ -69,7 +83,8 @@ dy/dx < 0 implies that y decreases as x increases.
 dy/dx = 0 implies that we are at a minimum or maximum or a plateau.  
 
 To get closer to the minimum:  
-x{new} = x{old} − η * dy/dx  
+![Gradient descent](https://github.com/kornev-b/NeuralNetwork/blob/master/img/gd_formula.png)  
+
 where η indicates how much we would like to reduce or increase x and dy/dx tells us the correct direction to go.
 
 OK... so we know how to use derivatives to adjust one input value.  
@@ -77,11 +92,10 @@ But we have several weights to adjust!
 We need to use partial derivatives.  
 A partial derivative of a function of several variables is its derivative with respect to one of those variables, with the others held constant.  
 In our learning rule case, if we can work out the partial derivatives, we can use this rule to update the weights:  
-w'{ij} = w{ij} + ∆w{ij}  
-where ∆w{ij} = −η * ∂E / ∂w{ij}  
+![Learning rule of weights update](https://github.com/kornev-b/NeuralNetwork/blob/master/img/learning_rule_weigths_update_formula.png) 
+where ![Delta definition](https://github.com/kornev-b/NeuralNetwork/blob/master/img/delta_formula.png) 
 
 ∆w{ij} tells us in which direction and how much we should change each weight to roll down the slope (descend the gradient) of the error function E.  
 So, how do we calculate ∂E / ∂w{ij}? 
 
 ### Using Gradient Descent to Minimize the Error
-
