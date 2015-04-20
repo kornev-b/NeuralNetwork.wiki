@@ -16,3 +16,75 @@ in which the former function is a hyperbolic tangent which ranges from -1 to 1, 
 ## Layers
 The multilayer perceptron consists of three or more layers (an input and an output layer with one or more hidden layers) of nonlinearly-activating nodes and is thus considered a deep neural network. Each node in one layer connects with a certain weight w{ij} to every node in the following layer. Some people do not include the input layer when counting the number of layers and there is disagreement about whether w{ij} should be interpreted as the weight from i to j or the other way around.
 
+## Supervised learning  
+
+### General idea
+1 Send the MLP an input pattern, x, from the training set.
+2 Get the output from the MLP, y.
+3 Compare y with the “right answer”, or target t, to get the error quantity.
+4 Use the error quantity to modify the weights, so next time y will be closer to t.
+5 Repeat with another x from the training set.
+
+### Learning and Error Minimization
+Try to minimise the difference between the actual and desired outputs:  
+
+w'{i} = w{i} + α(t − y) * x{i}  
+
+We define an error function to represent such a difference over a set of inputs.
+
+Typical error function: mean squared error (MSE)
+
+For example, the mean squared error can be defined as:  
+E(W) = 1/2N * sum(t{p} - o{p})^2  
+where  
+N is the number of patterns,  
+t{p} is the target output for the pattern p,  
+o{p} is the output obtained for the pattern p, and  
+The 2 makes little difference, but is inserted to make life easier later on!
+
+This tells us how “good” the neural network is.
+Learning aims to minimize the error E(W) by adjusting the weights W .
+
+### Gradient Descent
+One technique that can be used for minimizing functions i gradient descent.
+Can we use this on our error function E?
+
+We would like a learning rule that tells us how to update weights, like this:  
+w'{ij} = w{ij} + ∆w{ij}  
+But what should ∆w{ij} be?
+
+### Gradient and Derivatives: The idea
+The derivative is a measure of the rate of change of a function, as its input changes.
+Consider a function y = f(x).
+The derivative dy/dx indicates how much y changes in response to changes in x.
+If x and y are real numbers, and if the graph of y is plotted against x, the derivative
+measures the slope or gradient of the line at each point, i.e., it describes the
+steepness or incline.
+
+![Derivative](https://github.com/kornev-b/NeuralNetwork/blob/master/img/derivative.png)
+
+![Gradient descent. Direction to go.](https://github.com/kornev-b/NeuralNetwork/blob/master/img/gradient%20descent.png)
+
+dy/dx > 0 implies that y increases as x increases.  
+**If we want to find the minimum y, we should reduce x.**
+dy/dx < 0 implies that y decreases as x increases.  
+**If we want to find the minimum y, we should increase x.**
+dy/dx = 0 implies that we are at a minimum or maximum or a plateau.  
+
+To get closer to the minimum:
+x{new} = x{old} − η * dy/dx  
+where η indicates how much we would like to reduce or increase x and dy/dx tells us the correct direction to go.
+
+OK... so we know how to use derivatives to adjust one input value.  
+But we have several weights to adjust!  
+We need to use partial derivatives.  
+A partial derivative of a function of several variables is its derivative with respect to one of those variables, with the others held constant.  
+In our learning rule case, if we can work out the partial derivatives, we can use this rule to update the weights:  
+w'{ij} = w{ij} + ∆w{ij}  
+where ∆w{ij} = −η * ∂E / ∂w{ij}  
+
+∆w{ij} tells us in which direction and how much we should change each weight to roll down the slope (descend the gradient) of the error function E.  
+So, how do we calculate ∂E / ∂w{ij}? 
+
+### Using Gradient Descent to Minimize the Error
+
