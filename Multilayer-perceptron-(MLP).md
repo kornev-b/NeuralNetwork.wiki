@@ -140,10 +140,20 @@ Backpropagation updates an MLP’s weights based on gradient descent of the erro
 ### Online/Stochastic Backpropagation  
 1: Initialize all weights to small random values.  
 2: repeat  
-3:    <span>for each training example do  
+3:    for each training example do  
 4:       Forward propagate the input features of the example to determine the MLP’s outputs.  
 5:       Back propagate the error to generate ∆w{ij} for all weights w{ij}.  
 6:       Update the weights using ∆w{ij}.  
 7:    end for  
 8: until stopping criteria reached.
+
+### Batch Backpropagation  
+1: Initialize all weights to small random values.  
+2: repeat  
+3: for each training example do  
+4: Forward propagate the input features of the example to determine the MLP’s outputs.  
+5: Back propagate the error to generate ∆w{ij} for all weights w{ij}.  
+6: end for  
+7: Update the weights based on the accumulated values ∆w{ij}.  
+8: until stopping criteria reached.  
 
