@@ -54,7 +54,7 @@ w'{ij} = w{ij} + ∆w{ij}
 But what should ∆w{ij} be?
 
 ### Gradient and Derivatives: The idea
-![Derivative](https://github.com/kornev-b/NeuralNetwork/blob/master/img/derivative.png)
+![Derivative](https://github.com/kornev-b/NeuralNetwork/blob/master/img/derivative.png)  
 The derivative is a measure of the rate of change of a function, as its input changes.  
 Consider a function y = f(x).  
 The derivative dy/dx indicates how much y changes in response to changes in x.  
